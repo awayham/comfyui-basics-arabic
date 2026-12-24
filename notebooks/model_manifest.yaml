@@ -388,6 +388,50 @@ files:
   revision: 77aac5182eb85bb20930536bac73e498bbe2bfd7
   size_gb: 1.96
   notes: Turbo 8-step (higher quality) — alternative to the 4-step LoRA
+# ── Wan 2.2 5B (T2V/I2V) + Fun Inpaint (V2V) — official templates video_wan2_2_5B_ti2v / _fun_inpaint ──
+- dest: diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+  source: hf://Comfy-Org/Wan-2.2
+  remote: split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+  revision: 5df3a4a3ed0628002308022198249dbbbd045d09
+  size_gb: 10.0
+  notes: Wan 2.2 5B TI2V — text-to-video + image-to-video · fits T4
+- dest: vae/wan2.2_vae.safetensors
+  source: hf://Comfy-Org/Wan-2.2
+  remote: split_files/vae/wan2.2_vae.safetensors
+  revision: 5df3a4a3ed0628002308022198249dbbbd045d09
+  size_gb: 1.41
+  notes: Wan 2.2 VAE (5B family)
+- dest: diffusion_models/wan2.2_fun_inpaint_5B_bf16.safetensors
+  source: hf://Comfy-Org/Wan-2.2
+  remote: split_files/diffusion_models/wan2.2_fun_inpaint_5B_bf16.safetensors
+  revision: 5df3a4a3ed0628002308022198249dbbbd045d09
+  size_gb: 10.0
+  notes: Wan 2.2 5B Fun Inpaint — video inpainting/outpainting (video-to-video edit)
+# ── ACE-Step 1.5 XL Turbo — music / SFX (template audio_ace_step1_5_xl_turbo) ──
+- dest: diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors
+  source: hf://Comfy-Org/ace_step_1.5_ComfyUI_files
+  remote: split_files/diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors
+  revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+  size_gb: 9.97
+  notes: ACE-Step 1.5 XL Turbo — text-to-music / song generation
+- dest: vae/ace_1.5_vae.safetensors
+  source: hf://Comfy-Org/ace_step_1.5_ComfyUI_files
+  remote: split_files/vae/ace_1.5_vae.safetensors
+  revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+  size_gb: 0.34
+  notes: ACE-Step 1.5 VAE
+- dest: text_encoders/qwen_0.6b_ace15.safetensors
+  source: hf://Comfy-Org/ace_step_1.5_ComfyUI_files
+  remote: split_files/text_encoders/qwen_0.6b_ace15.safetensors
+  revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+  size_gb: 1.19
+  notes: ACE-Step 1.5 text encoder (DualCLIP small)
+- dest: text_encoders/qwen_4b_ace15.safetensors
+  source: hf://Comfy-Org/ace_step_1.5_ComfyUI_files
+  remote: split_files/text_encoders/qwen_4b_ace15.safetensors
+  revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+  size_gb: 8.38
+  notes: ACE-Step 1.5 text encoder (DualCLIP large)
 bundles:
   z-image-turbo-t4:
   - diffusion_models/z_image_turbo_int8_convrot.safetensors
@@ -581,6 +625,63 @@ bundles:
   - text_encoders/qwen_3_4b_fp8_mixed.safetensors
   - vae/ae.safetensors
   - loras/z_image_turbo_distill_patch_lora_bf16.safetensors
+  # ── Wan 2.2 5B (T2V/I2V) + Fun Inpaint (V2V) ──
+  wan22-5b-ti2v:
+  - diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+  - vae/wan2.2_vae.safetensors
+  - text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+  wan22-5b-inpaint:
+  - diffusion_models/wan2.2_fun_inpaint_5B_bf16.safetensors
+  - vae/wan2.2_vae.safetensors
+  - text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+  # ── Music / SFX: ACE-Step 1.5 XL Turbo ──
+  music-ace-step-1.5:
+  - diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors
+  - vae/ace_1.5_vae.safetensors
+  - text_encoders/qwen_0.6b_ace15.safetensors
+  - text_encoders/qwen_4b_ace15.safetensors
+  # ── Complete modern T4 collection (one best model per category) ──
+  complete-t4:
+  - diffusion_models/z_image_turbo_int8_convrot.safetensors
+  - text_encoders/qwen_3_4b_fp8_mixed.safetensors
+  - vae/ae.safetensors
+  - loras/z_image_turbo_distill_patch_lora_bf16.safetensors
+  - upscale_models/4x-UltraSharp.pth
+  - diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+  - diffusion_models/wan2.2_fun_inpaint_5B_bf16.safetensors
+  - vae/wan2.2_vae.safetensors
+  - text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+  - diffusion_models/wan2.1_vace_1.3B_fp16.safetensors
+  - vae/wan_2.1_vae.safetensors
+  - clip_vision/clip_vision_h.safetensors
+  - checkpoints/sam3.1_multiplex_fp16.safetensors
+  - loras/Wan21_CausVid_14B_T2V_lora_rank32.safetensors
+  - diffusion_models/pixal3d_int8_convrot.safetensors
+  - diffusion_models/trellis_2_int8_convrot.safetensors
+  - clip_vision/dino_v3_L_naf_fp32.safetensors
+  - vae/trellis_2_shape_vae_bf16.safetensors
+  - vae/trellis_2_texture_vae_bf16.safetensors
+  - geometry_estimation/moge_2_vitl_normal_fp16.safetensors
+  - background_removal/birefnet.safetensors
+  - chatterbox/chatterbox/t3_cfg.safetensors
+  - chatterbox/chatterbox/s3gen.safetensors
+  - chatterbox/chatterbox/ve.safetensors
+  - chatterbox/chatterbox/conds.pt
+  - chatterbox/chatterbox_multilingual/t3_mtl23ls_v2.safetensors
+  - chatterbox/chatterbox_multilingual/s3gen.pt
+  - chatterbox/chatterbox_multilingual/ve.pt
+  - chatterbox/chatterbox_multilingual/conds.pt
+  - chatterbox/chatterbox_turbo/t3_turbo_v1.safetensors
+  - chatterbox/chatterbox_turbo/s3gen_meanflow.safetensors
+  - chatterbox/chatterbox_turbo/ve.safetensors
+  - chatterbox/chatterbox_turbo/conds.pt
+  - chatterbox/chatterbox_vc/s3gen.pt
+  - chatterbox/chatterbox_vc/conds.pt
+  - diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors
+  - vae/ace_1.5_vae.safetensors
+  - text_encoders/qwen_0.6b_ace15.safetensors
+  - text_encoders/qwen_4b_ace15.safetensors
+  - text_encoders/qwen3.5_2b_bf16.safetensors
 profiles:
   colab:
     gpu: T4 16GB · disk /content ephemeral (~78GB) · sessions <=12h
@@ -596,6 +697,7 @@ profiles:
     gpu: T4 16GB (L4/A10G عند ترقية الحساب) · /mnt/user-data دائم
     starter: lightning-starter
     video: lightning-video
+    complete: complete-t4
     heavy:
     - video-minimax-h3
     - video-minimax-h3-lite
